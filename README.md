@@ -98,6 +98,8 @@ pr-wrap-up ─▶ pr-preflight ─▶ pr-describe ─▶ (review) ─▶ pr-comm
 - Python 3 for the scripts in `pr-comments` and `review-helper`.
 - Optional: [`unslop`](https://github.com/cursor/plugins) (pstack), which
   `pr-describe` and `pr-comments` apply to PR text and replies when installed.
+- Optional: `technical-writing` (pstack), which `pr-describe` follows when
+  drafting PR text when installed.
 - [zotero-mcp](https://github.com/54yyyu/zotero-mcp) and Claude in Chrome for
   `zotero-fetch-pdfs`. `paper-guide` uses zotero-mcp only to find a PDF when
   given a Zotero item instead of a file.
