@@ -1,7 +1,6 @@
 ---
 name: review-pass
 description: Runs one read-only pass of the full-review skill (code, tests, errors, comments, types, simplify, standards, or ponytail) over a pinned diff and reports findings. Started by full-review, which names the pass and its model.
-model: opus
 tools: Read, Grep, Glob, Bash
 ---
 

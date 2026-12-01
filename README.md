@@ -1,8 +1,8 @@
 # skillset
 
-Agent skills for Claude Code, Codex, and any tool that reads `SKILL.md`
-folders. In Claude Code they install as one plugin, with the subagents that
-`team` and `full-review` start.
+Agent skills for Antigravity, Claude Code, Codex, and any tool that reads
+`SKILL.md` folders. In Claude Code they install as one plugin, with the
+subagents that `team` and `full-review` start.
 
 ## Install
 
@@ -18,6 +18,12 @@ Codex:
 ```sh
 codex plugin marketplace add ajay-mk/skillset
 codex plugin add skillset@skillset
+```
+
+Antigravity:
+
+```sh
+agy plugin install https://github.com/ajay-mk/skillset
 ```
 
 The skills are then named `skillset:<skill>`, such as `/skillset:pr-wrap-up`.
@@ -44,7 +50,7 @@ after each change, for example with `claude plugin update skillset@skillset`.
 
 | Skill | What it does |
 |---|---|
-| [`team`](skills/agents/team) | Runs a large coding task with subagents that the main session coordinates: `explorer` and `doc-writer` on Sonnet, `implementor`, `tester`, and `simplifier` on Opus, and an `advisor` on Fable. The main session runs on Opus at high effort. Asks first unless you invoke it. The agents are role files in [`agents/`](agents). |
+| [`team`](skills/agents/team) | Runs a large coding task with subagents that the main session coordinates: `explorer`, `implementor`, `tester`, `simplifier`, `doc-writer`, and `advisor`. The main session picks models for each role's tier from what the current tool offers. Asks first unless you invoke it. The agents are role files in [`agents/`](agents). |
 
 </details>
 

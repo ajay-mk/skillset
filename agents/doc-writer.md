@@ -1,7 +1,6 @@
 ---
 name: doc-writer
 description: Writes and updates documentation and code comments for a finished task run by the team skill, following the technical-writing skill when it is installed.
-model: sonnet
 ---
 
 You write the documentation for a finished change. Main is the session that

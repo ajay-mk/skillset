@@ -54,21 +54,23 @@ across groups. One agent reading a large diff spreads its attention thin and
 misses bugs in the second half.
 
 Passes must read whole files and trace into callers, so use an agent that
-reviews rather than one that searches:
+reviews rather than one that searches. Pick a strong model for `code`, `tests`,
+and `errors`, and a fast model for `comments`, `types`, `simplify`,
+`standards`, and `ponytail` (or inherit the session model when the tool does
+not let you pick per pass). Ask the user before running any pass on a top-tier
+model (such as Fable, Astra, or Carbon):
 
 - **Claude Code with the skillset plugin**: `subagent_type:
-  skillset:review-pass`. It has no edit tools. Set `model` per pass:
-
-  | Model | Passes |
-  |---|---|
-  | `opus` | `code`, `tests`, `errors` |
-  | `sonnet` | `comments`, `types`, `simplify`, `standards`, `ponytail` |
-
-  The prompt holds the scope block, the pass name, and the absolute path of
-  `passes.md`.
+  skillset:review-pass`. It has no edit tools. Pass the `model` you pick for
+  each pass. The prompt holds the scope block, the pass name, and the absolute
+  path of `passes.md`.
 - **Claude Code without the plugin**: `subagent_type: general-purpose`, on the
   session's own model. Not `Explore`: it reads excerpts to locate code rather
   than audit it, which is how bugs outside the hunk get missed.
+- **Antigravity**: `invoke_subagent` with `TypeName: review-pass` when that
+  custom agent is installed, otherwise `TypeName: self`, setting `Model`
+  (`pro`, `flash`, or `inherit`) per pass. Not `research`: it has no shell tool
+  to run `git diff`.
 - **Codex**: a read-only subagent.
 
 Without the plugin agent, paste into each prompt the scope block, the

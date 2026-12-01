@@ -1,6 +1,6 @@
 ---
 name: team
-description: Run a large coding task with subagents (explorer, implementor, tester, simplifier, doc-writer, and a Fable advisor) coordinated by this session. Use when the user types /skillset:team or /team, including to hand the team a task already under way in this session. Also use when a task changes several files or modules, needs new tests and new docs, or is a new feature or refactor rather than a fix. Then ask the user before starting any agent.
+description: Run a large coding task with subagents (explorer, implementor, tester, simplifier, doc-writer, and an advisor) coordinated by this session. Use when the user types /skillset:team or /team, including to hand the team a task already under way in this session. Also use when a task changes several files or modules, needs new tests and new docs, or is a new feature or refactor rather than a fix. Then ask the user before starting any agent.
 ---
 
 # Team
@@ -10,36 +10,41 @@ agents. Agents can't see this conversation, and they can't reach the user or
 each other. They know only what you write in their prompts and in the task
 file, so put every decision there.
 
-| Agent | Model | Job |
+| Agent | Tier | Job |
 |---|---|---|
-| `explorer` | Sonnet | Maps the code the task touches, read-only |
-| `implementor` | Opus | Writes the code for one assigned part |
-| `tester` | Opus | Writes tests from the task file and reports gaps |
-| `simplifier` | Opus | Reports over-engineering and low-value tests in the finished change, read-only |
-| `doc-writer` | Sonnet | Documents the finished diff |
-| `advisor` | Fable | Gives you a second opinion on decisions, read-only |
+| `explorer` | Fast | Maps the code the task touches, read-only |
+| `implementor` | Strong | Writes the code for one assigned part |
+| `tester` | Strong | Writes tests from the task file and reports gaps |
+| `simplifier` | Strong | Reports over-engineering and low-value tests in the finished change, read-only |
+| `doc-writer` | Fast | Documents the finished diff |
+| `advisor` | Strongest | Gives you a second opinion on decisions, read-only |
 
 ## Start the agents
 
+Pick a model for each agent from the **Tier** column using the models your
+tool offers: a fast model for `Fast`, a strong coding model for `Strong`, and
+the strongest reasoning model available for `Strongest`. Ask the user before
+using a top-tier model (such as Fable, Astra, or Carbon) for any agent; if the
+user declines or does not approve one, use the session model or a standard
+`Strong` model instead. When your tool does not let you pick a model per agent,
+inherit the session model.
+
 - **Claude Code with the skillset plugin:** use `subagent_type:
-  skillset:<agent>`, such as `skillset:tester`. Each agent's model and tools
-  come with it.
+  skillset:<agent>`, such as `skillset:tester`, and pass the `model` you pick
+  for its tier. Each agent's tools come with it.
+- **Antigravity with the skillset agents:** call `invoke_subagent` with
+  `TypeName: <agent>`, such as `tester`, and set `Model` for its tier
+  (`flash`, `pro`, or `inherit`). Each agent's tools and prompt come with it.
 - **Anywhere else, such as Codex:** each agent is a role file in the `agents/`
   folder at the root of this skill's repo or plugin. Resolve this skill
   folder's real path first, because an installer may have linked it, then go
   three folders up. Start a subagent with the text of `agents/<agent>.md`
-  below its frontmatter, followed by your message. Use the model in the table
-  where your tool lets you choose one. If your tool has no subagents, tell the
-  user that this skill needs them, and stop.
+  below its frontmatter, followed by your message. Use the model you pick for
+  its tier where your tool lets you choose one. If your tool has no subagents,
+  tell the user that this skill needs them, and stop.
 
 The steps below say `SendMessage` for a follow-up to a running agent. Use
 your tool's equivalent.
-
-## Check the model
-
-Main runs on Opus at high effort, and the advisor on Fable. If this session
-runs on another model or effort, say so to the user once, and go on unless
-they want to switch.
 
 ## Ask the advisor
 
