@@ -31,10 +31,19 @@ For each comment, read the code it points at (on the current head, and at the
 commented line if outdated) and decide:
 
 - **concern:** the reviewer's point in one line, in your words.
+- **scope:** in scope or out of scope. Judge it against what the PR sets
+  out to do, as its description and commits say, not the reviewer's framing.
+  A comment is in scope when the diff causes or exposes the problem, or when
+  it points at complexity the PR adds. It is out of scope when it asks for a
+  new feature, a refactor of code the diff doesn't touch, or a fix to a
+  problem that was there before the PR.
 - **verdict:** valid, partly valid, not valid, or unclear (needs the
   reviewer). Ground it in the code or a check you ran, not in plausibility.
-- **action:** fix, explain, decline, or ask. For a fix, the files and the
-  change; for a decline, the reason a reviewer would accept.
+- **action:** fix, explain, decline, defer, or ask. For a fix, the files and
+  the change, limited to what the comment asks for; for a decline, the
+  reason a reviewer would accept. An out-of-scope comment gets **defer**
+  even when it is valid: the reply says it is outside this PR and offers a
+  follow-up issue. Open the issue only when the user says to.
 - **reply:** a short draft reply in the user's voice: what was done or why
   not, with a commit hash once one exists. No thanks-boilerplate. If the
   `unslop` skill is installed, apply its rules to the reply.
@@ -44,8 +53,10 @@ what they return against the code before using it.
 
 ## 3. Present and act
 
-Show a table: #, reviewer, location, concern, verdict, action. Then the draft
-replies. Ask which fixes to make. After the user approves:
+Show a table: #, reviewer, location, concern, scope, verdict, action. Under
+it, list the deferred comments under **Deferred (out of scope)**, one line
+each with the follow-up it would become. Then the draft replies. Ask which
+fixes to make. After the user approves:
 
 - Make the fixes, one commit per comment or per coherent group, following the
   repo's and user's commit rules.
