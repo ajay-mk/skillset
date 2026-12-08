@@ -48,12 +48,13 @@ your tool's equivalent.
 
 ## Ask the advisor
 
-Ask the advisor before decisions that are costly to get wrong:
+Ask the advisor at two points, where a mistake costs the most:
 
 - The task file, before you show the acceptance checks to the user.
-- A gap that has gone back and forth twice, before you take it to the user.
-- A simplifier finding you are unsure whether to accept.
 - The finished change, before you report to the user.
+
+Ask it at other points only when you are unsure of a decision. A check at
+every step costs more than it finds.
 
 Give it the task file's path, your current decision, and one specific
 question. It can't see this conversation. Send later questions to the same
@@ -129,14 +130,14 @@ phase is a full run of the loop below, from task file to finish.
 3. Set the next phase's **Base** to the end of the previous one, so each
    diff covers one phase.
 4. Before each phase, update its plan and acceptance checks with what the
-   earlier phases taught you. Ask the advisor, and show the user what
-   changed. Start the phase only after the user approves.
+   earlier phases taught you, and show the user what changed. Start the
+   phase only after the user approves.
 5. Start fresh agents for each phase. Their context from an earlier phase
    costs more than it helps. Keep the advisor, which holds the view of the
    whole task.
-6. Run the simplifier every phase, so its cuts stay small. Run the
-   doc-writer every phase, or only after the last one when the docs would
-   change from phase to phase.
+6. Run the simplifier and the doc-writer once, after the last phase. Run
+   them after an earlier phase only when that phase is large enough to need
+   its own pass.
 
 The take-over steps also resume a phased task in a new session, from the
 task file.
@@ -228,15 +229,15 @@ it runs.
 5. Send follow-ups with `SendMessage` to the agent that already has the
    context. Don't start a new agent for the same part.
 6. Repeat steps 4 and 5 until the acceptance checks pass and no gap is open.
-   If one gap goes back and forth twice, ask the advisor. After a third
-   round, stop and ask the user. A disagreement that persists usually means
-   the request is ambiguous.
+   If one gap goes back and forth three times, stop and ask the user. A
+   disagreement that persists usually means the request is ambiguous.
 7. Once the acceptance checks pass, start the simplifier with the task file.
    It reviews the tests as well as the code. Triage its findings as you do
    gaps. Send accepted code findings to the implementor and accepted test
    findings to the tester, log the rest, and have the tester rerun after the
    changes.
-   Skip the simplifier for a change of a few lines.
+   Skip the simplifier when you can read the whole change yourself in a
+   few minutes, such as a few lines in one or two files.
 8. If the change affects anything users or developers read, start the
    doc-writer with the task file. It reads the change from the base. It runs
    last, so that it documents the code that stays.
