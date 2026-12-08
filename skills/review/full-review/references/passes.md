@@ -20,9 +20,14 @@ when the fix is too large to write out). For critical findings also give a
 concrete failure scenario: the input or state, and the wrong result or crash
 it produces. Report issues the diff introduces, plus existing code the diff
 breaks or newly exercises (an unchanged caller of a changed function is in
-scope). When unsure, report the finding with your confidence rather than drop
-it; a later step verifies every finding. Keep each finding to a few lines,
-but never drop a finding to save space.
+scope). Judge the diff against what it sets out to do, as the commit messages
+and PR description say. Don't ask for new features, refactors of code the
+diff doesn't touch, or fixes to problems that were there before the change:
+these stall a PR and mix unrelated work into it. If one is worth a follow-up,
+put it under **Deferred (out of scope)** at the end of your report, one line
+each, and don't count it as a finding. When unsure, report the finding with
+your confidence rather than drop it; a later step verifies every finding.
+Keep each finding to a few lines, but never drop a finding to save space.
 
 ## code
 

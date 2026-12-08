@@ -105,9 +105,12 @@ repository. Leave the repository's files untouched.
 Drop findings that are unsupported, out of scope, pre-existing, or wrongly
 located, and list them under **Dismissed** with a reason. "Pre-existing"
 applies only when the diff neither causes nor exposes the defect: an unchanged
-caller whose assumptions the diff broke is a finding. If a fix is wrong but
-the finding holds, write a correct fix. Suggestions may pass unverified, since
-acting on a wrong one costs little, but they keep their source.
+caller whose assumptions the diff broke is a finding. Merge the passes'
+**Deferred (out of scope)** lines into one list for the report's section of
+that name, and move there any finding that asks for work outside what the
+change sets out to do. If a fix is wrong but the finding holds, write a
+correct fix. Suggestions may pass unverified, since acting on a wrong one
+costs little, but they keep their source.
 
 ## 5. Deduplicate and triage
 
@@ -155,6 +158,9 @@ finding plus its fix. Suggestions stay on one line.
 
 ## Dismissed (N)
 - `file:line` — finding [source] — reason
+
+## Deferred (out of scope) (N)
+- `file:line` — follow-up worth an issue [source]
 
 ## Pass status
 - <pass> — ran / clean / skipped (reason)
