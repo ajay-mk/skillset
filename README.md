@@ -2,7 +2,7 @@
 
 Agent skills for Antigravity, Claude Code, Codex, and any tool that reads
 `SKILL.md` folders. In Claude Code they install as one plugin, with the
-subagents that `team` and `full-review` start.
+subagents that `team`, `swarm`, and `full-review` start.
 
 ## Install
 
@@ -46,11 +46,12 @@ after each change, for example with `claude plugin update skillset@skillset`.
 ## Skills
 
 <details>
-<summary><b>Agents</b>: <code>team</code></summary>
+<summary><b>Agents</b>: <code>team</code>, <code>swarm</code></summary>
 
 | Skill | What it does |
 |---|---|
 | [`team`](skills/agents/team) | Runs a large coding task with subagents that the main session coordinates: `explorer`, `implementor`, `tester`, `simplifier`, `doc-writer`, and `advisor`. The main session picks models for each role's tier from what the current tool offers. Asks first unless you invoke it. The agents are role files in [`agents/`](agents). |
+| [`swarm`](skills/agents/swarm) | Runs only when you invoke it (`/swarm`, `/skillset:swarm`, or `$swarm`). Coordinates parallel workers on one task through a shared message board. In Antigravity, it shadows the built-in `native_swarm` skill and delegates to it (or falls back to `references/native.md`) when native `swarm` tools are available; otherwise it runs in portable mode with parallel subagents (`swarm-worker`), a shared board file, and git worktrees in Claude Code, Codex, and Antigravity. |
 
 </details>
 

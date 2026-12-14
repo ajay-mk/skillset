@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "skillset",
-      "description": "The skillset repo's skills (team, pull requests, review, research) and the agents that team and full-review start.",
+      "description": "The skillset repo's skills (team, swarm, pull requests, review, research) and the agents that team, swarm, and full-review start.",
       "source": "./",
       "category": "development"
     }
