@@ -138,4 +138,5 @@ MIT. See [LICENSE](LICENSE). Parts of some skills come from other projects:
 | `full-review` | The over-engineering pass is condensed from `ponytail-review` in [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail). | MIT |
 | `full-review` | The code-smell list follows the `code-review` skill in [mattpocock/skills](https://github.com/mattpocock/skills) and chapter 3 of Martin Fowler's *Refactoring*. | MIT |
 | `paper-guide` | Bundles [KaTeX](https://github.com/KaTeX/KaTeX) 0.16.11 for offline equations. Its own [LICENSE](skills/research/paper-guide/assets/katex/LICENSE) applies. | MIT |
+| `swarm` | Modeled on Google Antigravity's built-in `native_swarm` skill. | — |
 
