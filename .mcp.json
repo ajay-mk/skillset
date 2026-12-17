@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "review-helper": {
+      "command": "bash",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/skills/review/review-helper/scripts/run_mcp.sh"]
+    }
+  }
+}

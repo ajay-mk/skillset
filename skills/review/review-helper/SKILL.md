@@ -120,19 +120,27 @@ Then open the page (serve it locally if the browser blocks `file://`) and
 check: the summary links land on the right lines, file navigation and search
 work, a deep link outside a hunk falls back to the source view, patch
 downloads work, and the layout holds at phone width. If browser checks are not
-possible, say so. RetuTo publish rather than keep a local file, use the host's page-hosting tool
-only when the user asks; repository contents leave the machine only with that
-permission. The page's "Comment" buttons call `window.claude.use('comments')`,
-so they appear only when the page is published as a claude.ai artifact with
-the `comments` capability (composer only, e.g. `{comments: {composer_only:
-true}}`); on other hosts the page works without them. Each button anchors to an element id:
+possible, say so.
+
+When the `open_review_page` MCP tool is available in an MCP Apps host
+(Antigravity, Claude Desktop, or T3 Code), call it with the absolute path to
+`<snapshot>.json` to open the interactive viewer. In that viewer, each **Ask**
+button on a file, hunk, summary item, review comment, or check sends a grounded
+question back into the active conversation, or attaches it to the next message
+when the host supports model context. If the client does not support MCP Apps
+UI (such as a terminal CLI), `open_review_page` reports that fact; point the
+user to the standalone HTML file instead, where each **Ask** button copies a
+grounded prompt to the clipboard.
+
+Publish to a remote page-hosting tool only when the user asks; repository
+contents leave the machine only with that permission. On claude.ai artifacts
+with the `comments` capability (`{comments: {composer_only: true}}`), the
+buttons call `window.claude.use('comments')` instead and anchor to element ids:
 `file-<path>`, `file-<path>-hunk-<n>` (non-alphanumeric runs in the path
 replaced by `-`), `summary-<overview|changes|focus>-<n>`, `comment-<id>`, or
-`check-<n>`. Answer comments with the host's comment tool. After a refresh,
-republish to the same page so the link and its threads stay.
-
-ist rather than as a pin. Republish to the same file path after a refresh
-so the link and its threads stay.
+`check-<n>`. Answer those comments with the host's comment tool. After a
+refresh, republish to the same page so the link and its threads stay, or call
+`open_review_page` again with the updated snapshot path.
 
 ## Refreshing
 
