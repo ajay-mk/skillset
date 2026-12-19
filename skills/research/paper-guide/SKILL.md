@@ -97,23 +97,37 @@ equation, callout, checkpoint, paper box, chapter cards, demos). Run
 Known traps:
 
 - `<` inside math is read as an HTML tag; write `\lt` (and `\gt`).
-- KaTeX does not reach SVG text; write `exp(...)`, Unicode sub- and
-  superscripts, or plain words there.
+- Write math in SVG figure labels as `$...$` inside `<text>`;
+  `svg_math()` in `build.py` turns each label into a `foreignObject` that
+  KaTeX typesets. Do not use Unicode math characters there.
 - SVG `id`s (markers, clip paths) must be unique per page, not just per
   figure.
+- No math in page titles or decks: they go into `<title>` and `<meta>`, which
+  KaTeX does not reach. Use words.
+- In Python, strings that hold LaTeX must be raw; otherwise `\b` and `\r` in
+  `\bar` and `\rangle` become control characters.
+- Wrap every table in `<div class="table-wrap">`, or it overflows at phone
+  width.
+- Break long inline math into a display `aligned` block, or it overflows at
+  phone width.
 
 ## 6. Verify
 
 Run every check and fix what fails before reporting:
 
 1. `python3 <skill>/scripts/check_guide.py <guide>`: local links, fragments,
-   and duplicate ids.
+   and duplicate ids. It also warns about Unicode math characters left in
+   SVG text outside `$...$`.
 2. Demos and plotted formulas: compute expected values independently (Python)
    and compare with what the page's JavaScript produces, including limiting
    cases.
 3. In a browser, open every page at desktop and phone width: no element with
    class `math-error`, no console errors, no horizontal scrolling, and every
-   slider, menu, and disclosure exercised.
+   slider, menu, and disclosure exercised. Inspect every figure by
+   screenshot as well; the DOM checks do not show misplaced or clipped
+   labels. A browser pane that previews `file://` pages may not run their
+   scripts, so serve the guide folder with a temporary local HTTP server
+   (`python3 -m http.server`) for these checks and stop it afterwards.
 
 ## 7. README and report
 

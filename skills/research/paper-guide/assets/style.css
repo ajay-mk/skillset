@@ -4,3 +4,5 @@
 .metric strong{overflow-wrap:anywhere}
 
 @media(max-width:760px){.interactive [data-chart]::after{content:"Scroll horizontally to inspect the full diagram.";display:block;font-size:12px;color:var(--muted);margin-top:8px}}
+
+.svg-math{overflow:visible}.svg-math div{white-space:nowrap;font-family:system-ui,sans-serif;pointer-events:none}.svg-math .katex{font-size:1.08em}

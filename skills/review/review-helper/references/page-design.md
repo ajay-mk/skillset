@@ -11,20 +11,23 @@ metrics.
 
 ## Shell
 
-- Compact header naming the repository and change, with snapshot context and a
-  PR link when available.
-- Tabs with counts derived from the data.
-- Searchable sidebar grouped in review order; full path on hover; new, deleted,
-  and renamed files marked with a letter as well as a color.
+- Compact header naming the repository and change, with snapshot context, a
+  light/dark theme toggle in standalone mode, and a PR link when available.
+- Underline tabs with counts derived from the data.
+- Searchable sidebar grouped in review order, with per-file diff stats,
+  reviewed progress, and full path on hover. New, deleted, modified, and
+  renamed files show a letter badge as well as a color.
 - Neutral gray palette with a blue accent and GitHub-like diff colors, in
   light and dark themes; readable body text, monospace code, and
   addition/deletion contrast using signs as well as colors.
 - The Files view uses the full window width; the other views keep a
-  1180px reading width.
+  1160px reading width.
 - At phone width the file browser collapses and only the diff scrolls
   horizontally, never the page.
 - Keyboard-accessible controls, visible focus, a skip link, meaningful empty
-  states, and a visible reminder that the page is a snapshot.
+  states, and a visible reminder that the page is a snapshot. Keyboard
+  shortcuts (`/` filter, `j`/`k` adjacent files, `w` wrap, `b` sidebar, `r`
+  reviewed) apply outside text inputs.
 
 ## Summary view
 
@@ -36,14 +39,16 @@ file line, and the review order. Every claim on it links into the evidence.
 
 ## File view
 
-Group, title, path, status, and stats; Before/After cards; a Why / what to
-review paragraph; related comment links; then the diff with prev/next, copy
-path, a "Files list" toggle that hides the sidebar, a "Wrap lines" toggle,
-and exact-patch download. The two toggles are remembered per viewer in
-`localStorage` and the page works without it.
+Group, title, path bar with copy button, status, stats, and a reviewed toggle;
+Before/After cards; a Why / what to review callout; related comment links; a
+sticky toolbar with Diff/Source switch, Wrap toggle, Files list toggle,
+exact-patch download, and prev/next navigation; then the diff and bottom
+prev/next cards. Viewer toggles and reviewed state persist in `localStorage`
+and the page works without it.
 
-- Unified diff with separate old and new line columns. Annotations sit above
-  their hunk, keyed to the hunk header, not to line ranges in renderer code.
+- Unified diff with separate old and new line columns and intra-line highlights
+  for paired single-hunk edits. Annotations sit in the top bar of their hunk
+  card, keyed to the hunk header, not to line ranges in renderer code.
 - Deep links name path, side, and line so deleted lines can be targeted. A
   line outside the displayed hunks falls back to the captured source with a
   notice.
