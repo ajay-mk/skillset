@@ -52,7 +52,7 @@ def svg_math(html):
         attrs, body = m.group(1), m.group(2)
         if "$" not in body:
             return m.group(0)
-        get = lambda k, d: (re.search(k + r'="([^"]*)"', attrs) or [None, d])[1]
+        get = lambda k, d: (re.search(r'(?<![\w-])' + k + r'="([^"]*)"', attrs) or [None, d])[1]
         x, y = float(get("x", "0")), float(get("y", "0"))
         size = float(get("font-size", "14"))
         fill = get("fill", None)
