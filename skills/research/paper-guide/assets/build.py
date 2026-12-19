@@ -4,6 +4,7 @@ Edit the settings, PAGES, and BODY below; leave HEAD, TAIL, and the helpers
 alone unless the layout itself has to change.
 """
 import os
+import re
 
 TITLE = "Author (Year)"  # short site name, shown in the sidebar and <title>
 BRAND = "Short<br>paper title"  # sidebar heading, two lines
@@ -43,6 +44,30 @@ def pager(i):
     return prev, nxt
 
 
+def svg_math(html):
+    """Turn SVG <text> elements containing $...$ into foreignObject HTML that KaTeX
+    (assets/guide.js) typesets. x, y (baseline), font-size, fill, and
+    text-anchor are kept; inline math is written $...$."""
+    def conv(m):
+        attrs, body = m.group(1), m.group(2)
+        if "$" not in body:
+            return m.group(0)
+        get = lambda k, d: (re.search(k + r'="([^"]*)"', attrs) or [None, d])[1]
+        x, y = float(get("x", "0")), float(get("y", "0"))
+        size = float(get("font-size", "14"))
+        fill = get("fill", None)
+        anchor = get("text-anchor", "start")
+        w, h = 520.0, size * 2.0
+        x0 = {"start": x, "middle": x - w / 2, "end": x - w}[anchor]
+        align = {"start": "left", "middle": "center", "end": "right"}[anchor]
+        body = re.sub(r"\$(.+?)\$", r'<span class="math">\1</span>', body)
+        color = f"color:{fill};" if fill else ""
+        return (f'<foreignObject x="{x0:.1f}" y="{y - size * 1.33:.1f}" width="{w:.0f}" height="{h:.1f}" class="svg-math">'
+                f'<div xmlns="http://www.w3.org/1999/xhtml" style="font-size:{size:g}px;line-height:{h:.1f}px;'
+                f'text-align:{align};{color}">{body}</div></foreignObject>')
+    return re.sub(r"<text\b([^>]*)>(.*?)</text>", conv, html, flags=re.S)
+
+
 BODY = {}
 
 # Components the stylesheet supports, by example:
@@ -50,7 +75,9 @@ BODY = {}
 #   Inline math <span class="math">E=\langle0|H|0\rangle</span>; display math
 #   <div class="equation">...</div>. Raw strings keep backslashes intact.
 #   <figure><svg ...>...</svg><figcaption>...</figcaption></figure>
-#   <table><thead>...</thead><tbody>...</tbody></table>
+#   Math in a figure label: <text x="10" y="20" font-size="14">$\bar H_{gg}$</text>;
+#   svg_math() turns it into a foreignObject that KaTeX typesets.
+#   <div class="table-wrap"><table><thead>...</thead><tbody>...</tbody></table></div>
 #   <div class="callout"><strong>In short.</strong> ...</div>
 #   <div class="checkpoint">A question the reader should now be able to answer.</div>
 #   <div class="paper">Return to the paper: section, Eqs., pages.</div>
@@ -75,7 +102,7 @@ for i, (f, short, eyebrow, title, deck) in enumerate(PAGES):
     prev, nxt = pager(i)
     html = (HEAD.format(deck=deck, title=title, site=TITLE, brand=BRAND, nav=nav(f), doi=DOI,
                         eyebrow=eyebrow, audience=AUDIENCE, demos=demos)
-            + BODY[f] + TAIL.format(prev=prev, next=nxt, doi=DOI, written=WRITTEN))
+            + svg_math(BODY[f]) + TAIL.format(prev=prev, next=nxt, doi=DOI, written=WRITTEN))
     with open(os.path.join(here, f), "w") as fh:
         fh.write(html)
 print("built", len(PAGES), "pages")
