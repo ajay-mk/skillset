@@ -23,11 +23,8 @@ file, so put every decision there.
 
 Pick a model for each agent from the **Tier** column using the models your
 tool offers: a fast model for `Fast`, a strong coding model for `Strong`, and
-the strongest reasoning model available for `Strongest`. Ask the user before
-using a top-tier model (such as Fable, Astra, or Carbon) for any agent; if the
-user declines or does not approve one, use the session model or a standard
-`Strong` model instead. When your tool does not let you pick a model per agent,
-inherit the session model.
+the strongest reasoning model available for `Strongest`. When your tool does
+not let you pick a model per agent, inherit the session model.
 
 - **Claude Code with the skillset plugin:** use `subagent_type:
   skillset:<agent>`, such as `skillset:tester`, and pass the `model` you pick

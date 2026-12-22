@@ -57,8 +57,7 @@ Passes must read whole files and trace into callers, so use an agent that
 reviews rather than one that searches. Pick a strong model for `code`, `tests`,
 and `errors`, and a fast model for `comments`, `types`, `simplify`,
 `standards`, and `ponytail` (or inherit the session model when the tool does
-not let you pick per pass). Ask the user before running any pass on a top-tier
-model (such as Fable, Astra, or Carbon):
+not let you pick per pass):
 
 - **Claude Code with the skillset plugin**: `subagent_type:
   skillset:review-pass`. It has no edit tools. Pass the `model` you pick for

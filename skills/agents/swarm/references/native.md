@@ -9,8 +9,8 @@ still apply.
 
 1. **Name the swarm** once you know the goal:
    `swarm{action:"title", title:"the parser rewrite"}`.
-2. **Add a worker per slice**, leaving `model` off unless the user asked for a
-   specific model:
+2. **Add a worker per slice**, setting `model` when the slice needs a different
+   one from yours:
 
 ```
 swarm{action:"add", name:"parser", workspace:"share",

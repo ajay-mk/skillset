@@ -52,19 +52,17 @@ These rules apply in both modes.
    conversation or the user's request. Follow the brief checklist in step 3 of
    **Portable mode** (in Native mode, include the same fields except the board
    file path, `#seq`, and coordinator conversation ID).
-5. **Inherit the session model by default.** Run every worker on your own model
-   unless the user asks for another. Do not switch or mix models on your own
-   initiative. If the user asks for a specific model for one worker or for all
-   of them, pass it where your tool lets you pick a model per worker.
+5. **Pick each worker's model to fit its slice.** Use the model the user asks
+   for, if any. When your tool does not let you pick a model per worker,
+   inherit the session model.
 6. **Record the starting commit for code tasks in a git repo.** Run
    `git rev-parse HEAD` and `git status --short` before starting authors so you
    can review the full change at the end.
 7. **Confirm the initial roster before spawning.** Show the user a compact
    roster table (worker name, role, owned files or question, worktree yes or
-   no, and total worker count). If any worker would use a top-tier model (such
-   as Fable, Astra, or Carbon), ask for approval in the same message. Start no
-   workers until the user approves. This gate covers only the initial roster,
-   not on-demand verifiers or replacements.
+   no, model, and total worker count). Start no workers until the user
+   approves. This gate covers only the initial roster, not on-demand verifiers
+   or replacements.
 
 ## Native mode
 
