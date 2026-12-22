@@ -46,7 +46,9 @@ commented line if outdated) and decide:
   follow-up issue. Open the issue only when the user says to.
 - **reply:** a short draft reply in the user's voice: what was done or why
   not, with a commit hash once one exists. No thanks-boilerplate. If the
-  `unslop` skill is installed, apply its rules to the reply.
+  `unslop` skill is installed, apply its rules to the reply. If the user's
+  instructions name a model or tool for drafting prose, have it draft all the
+  replies in one request, and check them against the code.
 
 Independent comments that need real investigation can go to subagents; check
 what they return against the code before using it.

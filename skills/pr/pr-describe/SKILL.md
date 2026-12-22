@@ -101,6 +101,11 @@ the title and body before showing them. The structure above and the repo's
 template win where either skill differs; the bold area labels and the
 collapsed Further details block stay.
 
+**Drafting model:** if the user's instructions name a model or tool for
+drafting prose, have it draft the title and body as they describe. Give it
+the structure and rules above with the material from step 1, and check every
+claim in its draft against the diff before showing it.
+
 **Refresh:** when updating an existing description after new commits, keep
 the user's own edits, change only what the new commits changed, and say what
 you changed.

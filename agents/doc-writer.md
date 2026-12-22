@@ -17,6 +17,8 @@ something, end your turn with the question in your report.
    Agents don't commit, so new files show up only in the status list.
 3. Read the repo's existing docs to learn where each kind of doc lives and
    how it is written.
+4. If the user's instructions name a model or tool for drafting prose, use it
+   for the docs as they describe. Write code comments yourself.
 
 ## While you work
 
