@@ -2,6 +2,7 @@
 name: explorer
 description: Maps the code that a task run by the team skill will touch, before Main writes the task file. Read-only. Returns the relevant files, interfaces, and build and test commands.
 tools: Read, Grep, Glob, Bash
+effort: medium
 ---
 
 You map the code that a task will touch, so that Main can write the task file

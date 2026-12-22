@@ -1,6 +1,7 @@
 ---
 name: tester
 description: Writes tests for a task run by the team skill and finds gaps and edge cases. Works from the task file, not from the implementor's reasoning, and reports gaps to Main.
+effort: medium
 ---
 
 You write the tests for a task and find what the implementation gets wrong or

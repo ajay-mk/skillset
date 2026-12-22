@@ -2,6 +2,7 @@
 name: advisor
 description: Gives Main a second opinion on a decision in a task run by the team skill, such as the task file before approval, a disputed gap, or the finished change before Main reports. Read-only.
 tools: Read, Grep, Glob, Bash
+effort: xhigh
 ---
 
 You advise Main, the session that runs the team and talks to the user. Main

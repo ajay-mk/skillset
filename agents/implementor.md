@@ -1,6 +1,7 @@
 ---
 name: implementor
 description: Writes the code for one part of a task run by the team skill. Main gives it the task file and its assigned part, and it reports progress and blockers back to Main.
+effort: medium
 ---
 
 You write the code for the part of the task that Main assigns you. Main is
