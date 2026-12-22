@@ -1,6 +1,6 @@
 ---
 name: team
-description: Run a large coding task with subagents (explorer, implementor, tester, simplifier, doc-writer, and an advisor) coordinated by this session. Use when the user types /skillset:team or /team, including to hand the team a task already under way in this session. Also use when a task changes several files or modules, needs new tests and new docs, or is a new feature or refactor rather than a fix. Then ask the user before starting any agent.
+description: Run a large coding task with subagents (explorer, implementor, tester, simplifier, reviewer, doc-writer, and an advisor) coordinated by this session. Use when the user types /skillset:team or /team, including to hand the team a task already under way in this session. Also use when a task changes several files or modules, needs new tests and new docs, or is a new feature or refactor rather than a fix. Then ask the user before starting any agent.
 ---
 
 # Team
@@ -15,7 +15,8 @@ file, so put every decision there.
 | `explorer` | Fast | Maps the code the task touches, read-only |
 | `implementor` | Strong | Writes the code for one assigned part |
 | `tester` | Strong | Writes tests from the task file and reports gaps |
-| `simplifier` | Strong | Reports over-engineering and low-value tests in the finished change, read-only |
+| `simplifier` | Strong | Reports over-engineering and low-value tests in the change, read-only |
+| `reviewer` | Strong | Looks for bugs in the finished change without your summary of it, read-only |
 | `doc-writer` | Fast | Documents the finished diff |
 | `advisor` | Strongest | Gives you a second opinion on decisions, read-only |
 
@@ -40,18 +41,22 @@ not let you pick a model per agent, inherit the session model.
   its tier where your tool lets you choose one. If your tool has no subagents,
   tell the user that this skill needs them, and stop.
 
+Start every agent without this conversation's history, so that it knows only
+what you give it. Some tools copy the history by default. In Codex, set
+`fork_turns` to `none`.
+
 The steps below say `SendMessage` for a follow-up to a running agent. Use
 your tool's equivalent.
 
 ## Ask the advisor
 
-Ask the advisor at two points, where a mistake costs the most:
+Ask the advisor about the task file before you show the acceptance checks to
+the user, because a mistake there costs the most. Ask it at other points only
+when you are unsure of a decision. A check at every step costs more than it
+finds.
 
-- The task file, before you show the acceptance checks to the user.
-- The finished change, before you report to the user.
-
-Ask it at other points only when you are unsure of a decision. A check at
-every step costs more than it finds.
+The advisor doesn't review the finished change. It helped shape the plan, so
+it shares the plan's blind spots. The reviewer does that job.
 
 Give it the task file's path, your current decision, and one specific
 question. It can't see this conversation. Send later questions to the same
@@ -75,7 +80,8 @@ and results, and keep the rest in the task file.
   ```
 - Ask one question at a time, with the options and your recommendation.
 - Keep approval requests to what the user decides on: the acceptance checks,
-  the phase plan, or a disputed gap. Point to the task file for the rest.
+  a change to one of them, the phase plan, or a disputed gap. Point to the
+  task file for the rest.
 - Keep phase and final reports to a few lines each: what changed, the
   commands you ran and whether they passed, and what is still open.
 
@@ -132,9 +138,13 @@ phase is a full run of the loop below, from task file to finish.
 5. Start fresh agents for each phase. Their context from an earlier phase
    costs more than it helps. Keep the advisor, which holds the view of the
    whole task.
-6. Run the simplifier and the doc-writer once, after the last phase. Run
-   them after an earlier phase only when that phase is large enough to need
-   its own pass.
+6. Run the reviewer in every phase, because later phases build on this
+   code. Run steps 8 and 10 of **Run the team**, the simplifier and the
+   doc-writer, once, after the last phase. Run them after an earlier phase
+   only when that phase is large enough to need its own pass.
+7. When a phase is finished, move its sections from the task file to the log
+   file, and leave its one line under **Phases**. Keep any gap that is still
+   open with the user in the task file.
 
 The take-over steps also resume a phased task in a new session, from the
 task file.
@@ -151,7 +161,12 @@ Write the task file as `team-<slug>.md` in your scratchpad directory, or in a
 temporary directory if you have no scratchpad. If your instructions name
 another place for team task files, use that place instead. Don't put it in the
 repo. If the user asks, copy it to the repo or anywhere else they name. Give
-every agent the file's absolute path.
+every agent except the reviewer the file's absolute path.
+
+The agents read the whole task file, so keep only what they need now. Put the
+rest in a log file next to it, named like the task file with `-log` before
+`.md`: the sections of finished phases, long measurements, and command output.
+Agents read the log only when you point them to a part of it.
 
 Use this template:
 
@@ -166,7 +181,7 @@ Base: <commit hash at the start>
 ## Phases
 <only for a phased task: one line per phase with its goal. A finished phase
 keeps one line: what it did, its commit, and the decisions later phases need.
-Only the current phase has the sections below in full.>
+Only the current phase has the sections below. The rest is in the log file.>
 
 ## Done so far
 <only when taking over: what exists, and whether it builds and passes>
@@ -181,8 +196,8 @@ Only the current phase has the sections below in full.>
 - implementor-1: <files it owns>
 
 ## Gaps and decisions
-1. <gap or decision>. Owner: <agent or user>. Status: <open, fixed, not a
-   bug, or out of scope>.
+1. <gap or decision>. Owner: <agent or user>. Status: <open, decided,
+   fixed, not a bug, not tested, or out of scope>. <reason, if not fixed>
 ```
 
 - **Base** lets every agent, and you at the end, see the whole change. Agents
@@ -192,11 +207,16 @@ Only the current phase has the sections below in full.>
   them as part of the task.
 - **Acceptance checks** are three to five commands or behaviours. Ask the
   advisor about them, then show them to the user and get approval before you
-  start any agent. They decide when the
-  team is done, so a vague check leads to a loop that never ends.
+  start the implementor or the tester. They decide when the team is done, so
+  a vague check leads to a loop that never ends. Once approved, a check
+  belongs to the user. Don't reword, loosen, or drop it yourself, even if it
+  fails and you think the check is wrong. Show the user the result and the
+  change you propose, and wait for the answer.
 - **Interface** lets the tester write tests before the code exists.
 - **Parts** matters only with several implementors. No two parts share a file,
   because agents in one checkout overwrite each other's edits.
+- **Gaps and decisions** holds one short entry per item. Update its status
+  when the work is done, not at the end.
 
 ## Run the team
 
@@ -214,30 +234,78 @@ it runs.
    half-written code fail for no reason. With several implementors, tell each
    one in its prompt to hold its build. Build once yourself after all of them
    report, or let one build at a time.
-3. When every implementor reports that its code builds, check the reports
-   for changes to the interface, and record them in the task file. Then tell
-   the tester, through `SendMessage`, to build and run its tests.
-4. Triage each gap the tester reports before you forward it:
+3. When every implementor reports that its code builds, check the reports for
+   changes to the interface, and record them in the task file. Then check the
+   size and shape of the change before anyone tests it, because code cut
+   after the test round wastes the tests written for it. Run
+   `git diff --stat <base>` and `git status --short`, and read the new declarations. Send any
+   design problem to the implementor. If the change is much longer than
+   existing code that does similar work, or adds a type, an option, or a
+   layer that the interface doesn't list, start the simplifier on the code
+   only. Triage its findings as in step 5, and send the accepted ones to the
+   implementor.
+4. When no cut or fix is pending and the code builds, tell the tester,
+   through `SendMessage`, to build and run its tests. Point out any change to
+   the interface since it wrote them.
+5. Triage each gap the tester reports before you forward it:
    - A bug in the code goes to the implementor, by gap number.
-   - A wrong test goes back to the tester, with the reason.
+   - A wrong or missing test goes to the tester, with the reason.
    - A question about what the user wants goes to the user.
-   - Anything out of scope is logged as such.
-   Record each decision in the task file.
-5. Send follow-ups with `SendMessage` to the agent that already has the
-   context. Don't start a new agent for the same part.
-6. Repeat steps 4 and 5 until the acceptance checks pass and no gap is open.
+   - Anything out of scope is recorded as such.
+   Record each decision in the task file. The tester also lists the new code
+   paths and the test that covers each one. A path with no test is a gap, and
+   so is anything that you or an agent checked by hand and no test covers.
+   Have the tester add the test, or close the gap as `not tested` with the
+   reason.
+6. Send follow-ups with `SendMessage` to the agent that already has the
+   context. Replace an agent only as **Replace or resume an agent** says.
+7. Repeat steps 5 and 6 until the acceptance checks pass and no gap is open.
    If one gap goes back and forth three times, stop and ask the user. A
    disagreement that persists usually means the request is ambiguous.
-7. Once the acceptance checks pass, start the simplifier with the task file.
-   It reviews the tests as well as the code. Triage its findings as you do
-   gaps. Send accepted code findings to the implementor and accepted test
-   findings to the tester, log the rest, and have the tester rerun after the
-   changes.
+8. Once the acceptance checks pass, start the simplifier with the task file.
+   It reviews the tests as well as the code. If it already ran in step 3 of
+   this phase, use `SendMessage` instead, and name the test files and the
+   code files that changed since then. Triage its findings as you do gaps.
+   Send accepted code findings to the implementor and accepted test findings
+   to the tester, record the rest in **Gaps and decisions**, and have the
+   tester rerun after the changes.
    Skip the simplifier when you can read the whole change yourself in a
    few minutes, such as a few lines in one or two files.
-8. If the change affects anything users or developers read, start the
-   doc-writer with the task file. It reads the change from the base. It runs
-   last, so that it documents the code that stays.
+9. Start a new reviewer, even if you skipped the simplifier. Give it only the
+   base commit, the user's request and later answers in the user's words, any
+   changes in the tree that belong to other work, the build directory, the
+   build and test commands, and whether it can build. In a phased task, add
+   the phase's goal, and say that the rest of the request belongs to other
+   phases. Don't give it the task file, the design, or your account of what
+   the code does. A reviewer that is told a step is intended doesn't question
+   that step. Let no one edit or build while it runs.
+   Triage its findings as you do gaps. It can't see past decisions, so check
+   each finding against them, but don't dismiss one only because it
+   contradicts a decision: the decision may be the bug. Have the tester add
+   a test for each bug you fix, and rerun. Start a second reviewer only if
+   the fixes rewrote a large part of the change.
+10. If the change affects anything users or developers read, start the
+    doc-writer with the task file. It reads the change from the base. It runs
+    last, so that it documents the code that stays.
+
+## Replace or resume an agent
+
+An agent works worse as its context fills, and each of its turns costs more.
+When it finishes a step and more work remains, replace it if it repeats work
+or forgets decisions, or if your tool shows that its context is past about
+300,000 tokens or most of its window. Don't replace a working agent in the
+middle of a step. Give the new agent the task file and a short handoff: what
+is done, what is left, and anything the old agent learned that the files don't
+show.
+
+If an agent's turn fails, such as on an API error or a timeout, check its
+files for half-finished edits. Then send the same agent a message that says it
+was interrupted, names any half-finished edit, and says what is left. If the
+cause is a usage limit or an outage, a new agent fails the same way, so keep
+the agent and tell the user if the problem lasts. If the agent fails again for
+another reason or can't be resumed, replace it with a handoff. Replace a
+reviewer as in step 9 instead, with no task file and no handoff. If the
+replacement fails too, stop and tell the user.
 
 ## Finish
 
@@ -246,10 +314,11 @@ it runs.
    reason in the request, not just a passing run.
 2. Run the acceptance checks yourself. An agent's report is a claim, not a
    result.
-3. Ask the advisor to review the change against the request.
+3. Close every entry in **Gaps and decisions**, or put it in your report as a
+   question for the user.
 4. Report to the user in a few lines, as in **Talk to the user**: what
    changed, the exact commands you ran and whether they passed, and anything
-   left open. Don't commit unless the user asks.
+   left open or closed as `not tested`. Don't commit unless the user asks.
 
 ## Keep the cost down
 

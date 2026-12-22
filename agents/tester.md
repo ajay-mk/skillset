@@ -58,6 +58,11 @@ End every turn with a short report:
 
 - The tests you added, by file.
 - The commands you ran and whether they passed.
+- After your tests run: each new behaviour and each new error or fallback
+  branch in the change, grouped by function, with the test that covers it.
+  Count only tests that the repo's own test command runs. Write "none" for one
+  without a test, and say why. Include what you checked by hand but didn't
+  turn into a test. On later runs, list only what changed.
 - Gaps, numbered, each with the failing test or input that shows it and the
   behaviour the spec calls for. Main adds them to the task file and decides
   where each one goes.

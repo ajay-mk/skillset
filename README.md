@@ -50,7 +50,7 @@ after each change, for example with `claude plugin update skillset@skillset`.
 
 | Skill | What it does |
 |---|---|
-| [`team`](skills/agents/team) | Runs a large coding task with subagents that the main session coordinates: `explorer`, `implementor`, `tester`, `simplifier`, `doc-writer`, and `advisor`. The main session picks models for each role's tier from what the current tool offers. Asks first unless you invoke it. The agents are role files in [`agents/`](agents). |
+| [`team`](skills/agents/team) | Runs a large coding task with subagents that the main session coordinates: `explorer`, `implementor`, `tester`, `simplifier`, `reviewer`, `doc-writer`, and `advisor`. The main session picks models for each role's tier from what the current tool offers. Asks first unless you invoke it. The agents are role files in [`agents/`](agents). |
 | [`swarm`](skills/agents/swarm) | Runs only when you invoke it (`/swarm`, `/skillset:swarm`, or `$swarm`). Coordinates parallel workers on one task through a shared message board. In Antigravity, it shadows the built-in `native_swarm` skill and delegates to it (or falls back to `references/native.md`) when native `swarm` tools are available; otherwise it runs in portable mode with parallel subagents (`swarm-worker`), a shared board file, and git worktrees in Claude Code, Codex, and Antigravity. |
 
 </details>
